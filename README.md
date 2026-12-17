@@ -22,12 +22,21 @@ with your own logins and names.**
    first, then run with Commit ticked. Always paste the exact undo file name: a pattern like
    `step1_` also matches `step10_` files.
 
-Try every step on a test copy first (see `docs/LOCAL_TEST_ENVIRONMENT.md`), then staging, then live.
+Try every step on a test copy first, then staging, then live.
+
+## Try it with sample data
+
+`docs/DEMO_ENVIRONMENT.md` starts ERPNext + HRMS in Docker and loads a ready-made demo database with
+fake people, offices and requests, with every step below already applied. You can log in as an
+employee, a manager, HR, an office manager or an accountant and see the changes. It also lists the
+order to run the scripts yourself on a fresh site.
 
 ## What is in each folder
 
 | Folder | Steps | What it does |
 |---|---|---|
+| `00-demo-data/` | | Fake sample data (`demo_data.py`), optional sample requests, and the ready-made demo database. |
+| `demo-env/` | | Docker compose file for the local demo (ERPNext v15 + HRMS v15). |
 | `01-self-service/` | 1 to 5b | Employees see only their own HR records, a single Employee Dashboard, a self-service-only sidebar, and a default company so the leave balance report works. `undo_steps_1_to_5.py` undoes them in reverse order. |
 | `06-travel-request/` | 6, 6c | Travel Request approval workflow (direct manager, HR review, CEO), and skipping the manager step when the manager is the CEO. |
 | `07-leave-approval/` | 7 to 7d | Leave Application approval workflow (leave approver, HR review), plus read-only inspection scripts and the HR Announcement box fix. |
